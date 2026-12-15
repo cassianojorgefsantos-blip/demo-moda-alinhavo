@@ -1,0 +1,641 @@
+{
+ "hero": {
+  "w": 1280,
+  "h": 1600,
+  "widths": [
+   480,
+   640,
+   960,
+   1280
+  ],
+  "alt": "Mulher de vestido branco de botões em uma colina, sob céu azul, com uma mala de couro",
+  "by": "Iurii Melentsov",
+  "id": "1532675432006-329c6fed7045",
+  "url": "https://unsplash.com/photos/woman-standing-on-green-grass-holding-brown-leather-suitcase-wearing-white-button-up-dress-7iKuB62CQBU",
+  "credit": true
+ },
+ "look1": {
+  "w": 1200,
+  "h": 1500,
+  "widths": [
+   600,
+   900,
+   1200
+  ],
+  "alt": "Mulher de calça branca larga, top verde e sacola de algodão nos degraus de uma calçada",
+  "by": "Good Faces",
+  "id": "1624911104820-5316c700b907",
+  "url": "https://unsplash.com/photos/woman-in-white-sleeveless-dress-standing-on-gray-concrete-floor-7Av9Jj0olgI",
+  "credit": true
+ },
+ "look2": {
+  "w": 1200,
+  "h": 1500,
+  "widths": [
+   600,
+   900,
+   1200
+  ],
+  "alt": "Homem de bermuda branca e camisa listrada caminhando na rua",
+  "by": "Mohamad Khosravi",
+  "id": "1697319452360-ee47502e39f6",
+  "url": "https://unsplash.com/photos/a-man-walking-down-the-street-in-shorts-zZxQm6td7CY",
+  "credit": true
+ },
+ "look3": {
+  "w": 1200,
+  "h": 1500,
+  "widths": [
+   600,
+   900,
+   1200
+  ],
+  "alt": "Mulher de regata branca e saia midi marrom com botões, em uma calçada ensolarada",
+  "by": "The AW Creative Digital Marketing",
+  "id": "1618244942912-7351be026e8b",
+  "url": "https://unsplash.com/photos/woman-in-white-tank-top-and-brown-skirt-standing-on-sidewalk-during-daytime-yy2BPHT8U94",
+  "credit": true
+ },
+ "look4": {
+  "w": 1200,
+  "h": 1500,
+  "widths": [
+   600,
+   900,
+   1200
+  ],
+  "alt": "Mulher sorrindo, de vestido floral vermelho, diante de uma parede clara",
+  "by": "Oleg Ivanov",
+  "id": "1542295669297-4d352b042bca",
+  "url": "https://unsplash.com/photos/woman-standing-in-front-of-white-wall-sg_gRhbYXhc",
+  "credit": true
+ },
+ "look5": {
+  "w": 1200,
+  "h": 1500,
+  "widths": [
+   600,
+   900,
+   1200
+  ],
+  "alt": "Calça chino cáqui, jaqueta jeans e tênis brancos em uma estrada",
+  "by": "Redd Francisco",
+  "id": "1473966968600-fa801b869a1a",
+  "url": "https://unsplash.com/photos/man-wearing-brown-fitted-jeans-and-sneakers-standing-on-road-at-daytime-jC7nVH_Sw8k",
+  "credit": true
+ },
+ "camiseta-essencial-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Camiseta branca de gola redonda vestida por um homem",
+  "by": "Anomaly",
+  "id": "1521572163474-6864f9cf17ab",
+  "url": "https://unsplash.com/photos/man-wearing-white-crew-neck-t-shirts-WWesmHEgXDs",
+  "credit": true
+ },
+ "camiseta-essencial-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Camiseta branca pendurada em um cabide, sobre parede cinza",
+  "by": "Haryo Setyadi",
+  "id": "1581655353564-df123a1eb820",
+  "url": "https://unsplash.com/photos/white-crew-neck-t-shirt-acn5ERAeSb4",
+  "credit": true
+ },
+ "camiseta-verao-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Camisetas dobradas em várias cores sobre uma parede de madeira",
+  "by": "Md Salman",
+  "id": "1562157873-818bc0726f68",
+  "url": "https://unsplash.com/photos/assorted-color-folded-shirts-on-wooden-panel-tWOz2_EK5EQ",
+  "credit": true
+ },
+ "camiseta-verao-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Camisetas branca e azul-marinho dobradas lado a lado",
+  "by": "Md Salman",
+  "id": "1562157873-818bc0726f68",
+  "url": "https://unsplash.com/photos/assorted-color-folded-shirts-on-wooden-panel-tWOz2_EK5EQ",
+  "credit": false
+ },
+ "camisa-ampla-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Mulher de camisa branca ampla de linho diante de uma parede cinza",
+  "by": "Margo Evardson",
+  "id": "1776633733518-d81137214dc9",
+  "url": "https://unsplash.com/photos/woman-in-white-shirt-standing-against-gray-wall-EfhtWVXOhUw",
+  "credit": true
+ },
+ "camisa-ampla-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Camisa clara de manga curta pendurada em um galho",
+  "by": "tian dayong",
+  "id": "1713881587420-113c1c43e28a",
+  "url": "https://unsplash.com/photos/a-white-shirt-hanging-on-a-clothes-line-S4f4apZd-hA",
+  "credit": true
+ },
+ "camisa-cubana-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Homem de camisa bege de manga curta, de colarinho aberto",
+  "by": "Oriol Hausmann",
+  "id": "1591357037205-166318b51afd",
+  "url": "https://unsplash.com/photos/man-in-white-button-up-shirt-standing-during-daytime-fbwPvGN6U1Y",
+  "credit": true
+ },
+ "camisa-cubana-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Detalhe de camisa de linho azul com margaridas no bolso",
+  "by": "Huu Thong",
+  "id": "1582261484646-a545de6d2382",
+  "url": "https://unsplash.com/photos/man-in-blue-button-up-shirt-u_qeBMfHCbg",
+  "credit": true
+ },
+ "vestido-floral-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Mulher de vestido midi floral em um terraço",
+  "by": "Sanskrutihomes",
+  "id": "1762154057377-cc9d3dd6900c",
+  "url": "https://unsplash.com/photos/woman-in-a-floral-sundress-standing-outdoors-cRpcTf0VfuE",
+  "credit": true
+ },
+ "vestido-floral-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Detalhe da saia de um vestido floral ao vento, com o mar ao fundo",
+  "by": "Tamara Bellis",
+  "id": "1496747611176-843222e1e57c",
+  "url": "https://unsplash.com/photos/woman-walking-on-seaside-while-holding-woven-bag-68csPWTnafo",
+  "credit": true
+ },
+ "vestido-botoes-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Mulher de vestido azul-céu com babados e botões",
+  "by": "alex Roosso",
+  "id": "1763604996066-73160867c1fc",
+  "url": "https://unsplash.com/photos/young-woman-in-a-light-blue-dress-standing-indoors-Xkc3Ed-o-uk",
+  "credit": true
+ },
+ "vestido-botoes-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Detalhe dos babados e botões do vestido azul-céu",
+  "by": "alex Roosso",
+  "id": "1763604996066-73160867c1fc",
+  "url": "https://unsplash.com/photos/young-woman-in-a-light-blue-dress-standing-indoors-Xkc3Ed-o-uk",
+  "credit": false
+ },
+ "saia-botoes-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Mulher de saia midi amarela e blusa branca, com bolsa de couro nas mãos",
+  "by": "Tamara Bellis",
+  "id": "1509087859087-a384654eca4d",
+  "url": "https://unsplash.com/photos/woman-holding-brown-leather-2-way-bag-standing-near-grey-rocky-mountain-3t6rfsCaWiQ",
+  "credit": true
+ },
+ "saia-botoes-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Detalhe do caimento da saia midi amarela",
+  "by": "Tamara Bellis",
+  "id": "1509087859087-a384654eca4d",
+  "url": "https://unsplash.com/photos/woman-holding-brown-leather-2-way-bag-standing-near-grey-rocky-mountain-3t6rfsCaWiQ",
+  "credit": false
+ },
+ "saia-estampada-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Saia midi branca com estampa floral azul e tênis branco",
+  "by": "engin akyurt",
+  "id": "1789110854735-67c4e4737aa2",
+  "url": "https://unsplash.com/photos/person-wearing-floral-skirt-and-sneakers-O41PD6SZHMw",
+  "credit": true
+ },
+ "saia-estampada-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Mulher de regata branca e saia midi vermelha de bolinhas",
+  "by": "engin akyurt",
+  "id": "1789110519584-ce21260be4e6",
+  "url": "https://unsplash.com/photos/woman-in-red-polka-dot-skirt-9ahJhaPwQwU",
+  "credit": true
+ },
+ "bermuda-sarja-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Homem de camiseta branca e bermuda verde-sálvia na praia",
+  "by": "Brandon Atchison",
+  "id": "1621496503717-095a410e1566",
+  "url": "https://unsplash.com/photos/man-in-white-crew-neck-t-shirt-and-green-shorts-standing-on-beach-during-daytime-eexdeq3NleQ",
+  "credit": true
+ },
+ "bermuda-sarja-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Detalhe da bermuda de sarja verde-sálvia e tênis branco",
+  "by": "Brandon Atchison",
+  "id": "1621496503717-095a410e1566",
+  "url": "https://unsplash.com/photos/man-in-white-crew-neck-t-shirt-and-green-shorts-standing-on-beach-during-daytime-eexdeq3NleQ",
+  "credit": false
+ },
+ "bermuda-cargo-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Bermuda cargo verde-oliva ao lado de uma piscina",
+  "by": "Nikola",
+  "id": "1740512922260-543b1b83c986",
+  "url": "https://unsplash.com/photos/a-man-standing-next-to-a-swimming-pool-ABHLcp7juXU",
+  "credit": true
+ },
+ "bermuda-cargo-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Detalhe do bolso lateral da bermuda cargo",
+  "by": "Nikola",
+  "id": "1740512922260-543b1b83c986",
+  "url": "https://unsplash.com/photos/a-man-standing-next-to-a-swimming-pool-ABHLcp7juXU",
+  "credit": false
+ },
+ "calca-pantalona-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Calça pantalona bege vista de costas, com camiseta branca",
+  "by": "engin akyurt",
+  "id": "1789110853687-71692f0e86be",
+  "url": "https://unsplash.com/photos/woman-in-white-shirt-and-trousers-Ok9zDSlE2bI",
+  "credit": true
+ },
+ "calca-pantalona-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Calça de linho mostarda com cordão na cintura e tênis branco",
+  "by": "engin akyurt",
+  "id": "1789110520143-9f54f069b43f",
+  "url": "https://unsplash.com/photos/mustard-yellow-linen-pants-with-sneakers-Em18LEpabs4",
+  "credit": true
+ },
+ "calca-chino-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Homem de camisa escura e calça chino bege diante de uma parede clara",
+  "by": "Victor Melo",
+  "id": "1796922332378-a8015567742b",
+  "url": "https://unsplash.com/photos/man-in-dark-shirt-and-trousers-11EcYFbVGv0",
+  "credit": true
+ },
+ "calca-chino-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Detalhe do caimento da calça chino bege",
+  "by": "Victor Melo",
+  "id": "1796922332378-a8015567742b",
+  "url": "https://unsplash.com/photos/man-in-dark-shirt-and-trousers-11EcYFbVGv0",
+  "credit": false
+ },
+ "sandalia-tiras-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Sandálias de couro caramelo com tiras cruzadas",
+  "by": "Wander Fleur",
+  "id": "1613912804931-c3512f360cd3",
+  "url": "https://unsplash.com/photos/brown-leather-open-toe-sandals-isGsccaplJI",
+  "credit": true
+ },
+ "sandalia-tiras-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Sandálias de couro caramelo sobre fundo claro",
+  "by": "Wander Fleur",
+  "id": "1613662632164-7f2b081a5b46",
+  "url": "https://unsplash.com/photos/brown-leather-sandals-on-white-surface-b_k6k7McqcE",
+  "credit": true
+ },
+ "chinelo-couro-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Chinelo de couro preto e marrom sobre um banco claro",
+  "by": "Kushagrta Roy",
+  "id": "1585120824848-8a5cd41493d2",
+  "url": "https://unsplash.com/photos/black-and-brown-leather-sandals--JM9hYDw8iY",
+  "credit": true
+ },
+ "chinelo-couro-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Detalhe da tira de couro do chinelo",
+  "by": "Kushagrta Roy",
+  "id": "1585120824848-8a5cd41493d2",
+  "url": "https://unsplash.com/photos/black-and-brown-leather-sandals--JM9hYDw8iY",
+  "credit": false
+ },
+ "bolsa-sacola-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Bolsa sacola de couro caramelo pendurada em uma porta clara",
+  "by": "Ugluk Potroshitel",
+  "id": "1624687943971-e86af76d57de",
+  "url": "https://unsplash.com/photos/brown-leather-handbag-on-white-table-XwjrPFW7xw0",
+  "credit": true
+ },
+ "bolsa-sacola-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Três bolsas de couro em tons de caramelo e rosa, sobre uma base clara",
+  "by": "Latico Leathers",
+  "id": "1760624294582-5341f33f9fa4",
+  "url": "https://unsplash.com/photos/three-leather-tote-bags-in-different-colors--qgDzKxrHMg",
+  "credit": true
+ },
+ "bolsa-estruturada-a": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Bolsa estruturada de couro caramelo com duas alças",
+  "by": "personalgraphic.com",
+  "id": "1691480150204-66dd1eb77391",
+  "url": "https://unsplash.com/photos/a-brown-leather-handbag-on-a-white-background-IFlg3kFbR0E",
+  "credit": true
+ },
+ "bolsa-estruturada-b": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   420,
+   720,
+   1000
+  ],
+  "alt": "Bolsa de couro caramelo com fivelas e alça transversal",
+  "by": "personalgraphic.com",
+  "id": "1691480250099-a63081ecfcb8",
+  "url": "https://unsplash.com/photos/a-brown-leather-handbag-on-a-white-background-zxPo13geJ5U",
+  "credit": true
+ },
+ "loja": {
+  "w": 1280,
+  "h": 1024,
+  "widths": [
+   640,
+   960,
+   1280
+  ],
+  "alt": "Interior de uma loja de roupas clara, com cabides, prateleiras e sandálias",
+  "by": "Caroline Badran",
+  "id": "1769107805412-90d9191d53e9",
+  "url": "https://unsplash.com/photos/modern-boutique-interior-with-clothing-and-accessories-Q8G9oX_SsEM",
+  "credit": true
+ },
+ "provar": {
+  "w": 1100,
+  "h": 1375,
+  "widths": [
+   480,
+   800,
+   1100
+  ],
+  "alt": "Arara com vestidos em tons neutros ao lado de um cacto, em uma loja clara",
+  "by": "Caroline Badran",
+  "id": "1769107805465-bfd41863f1a0",
+  "url": "https://unsplash.com/photos/clothing-rack-with-neutral-colored-dresses-and-a-cactus-Apw4z0D9xVE",
+  "credit": true
+ },
+ "ig1": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   480,
+   800
+  ],
+  "alt": "Mulher de camiseta branca ajeitando uma saia longa listrada colorida",
+  "by": "Isabela Kronemberger",
+  "id": "1534445538923-ab38438550d2",
+  "url": "https://unsplash.com/photos/woman-wearing-white-shirt-and-yellow-blue-and-green-striped-long-skirt-D3z2GA4A-Lg",
+  "credit": true
+ },
+ "ig2": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   480,
+   800
+  ],
+  "alt": "Pessoa de blazer e calça escuros, em preto e branco",
+  "by": "Chyntia Juls",
+  "id": "1613915617430-8ab0fd7c6baf",
+  "url": "https://unsplash.com/photos/person-in-blazer-and-trousers-HlVjI5WmoQY",
+  "credit": true
+ },
+ "ig3": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   480,
+   800
+  ],
+  "alt": "Camiseta estampada e jeans desfiado em uma rua da cidade",
+  "by": "Jackson Sylvester",
+  "id": "1787682912838-4d0edf47cfbe",
+  "url": "https://unsplash.com/photos/person-in-graphic-t-shirt-and-jeans-IZ7C2cQvyaM",
+  "credit": true
+ },
+ "ig4": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   480,
+   800
+  ],
+  "alt": "Mulher de jaqueta preta e calça branca sentada em um degrau",
+  "by": "Mike Von",
+  "id": "1590330297626-d7aff25a0431",
+  "url": "https://unsplash.com/photos/woman-in-black-jacket-and-white-pants-sitting-on-gray-concrete-floor-2UTk-Nip5aM",
+  "credit": true
+ },
+ "ig5": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   480,
+   800
+  ],
+  "alt": "Araras de roupas penduradas sob uma luminária, em uma loja",
+  "by": "Clark Street Mercantile",
+  "id": "1441984904996-e0b6ba687e04",
+  "url": "https://unsplash.com/photos/clothing-boutique-interior-with-hanging-racks-qnKhZJPKFD8",
+  "credit": true
+ },
+ "ig6": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   480,
+   800
+  ],
+  "alt": "Araras com peças em tons neutros diante de uma parede branca",
+  "by": "Thom Bradley",
+  "id": "1603400521630-9f2de124b33b",
+  "url": "https://unsplash.com/photos/clothing-racks-with-neutral-toned-garments-mwa_nzFpnJw",
+  "credit": true
+ }
+}

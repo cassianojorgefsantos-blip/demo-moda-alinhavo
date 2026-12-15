@@ -1,0 +1,8 @@
+.cache
+dist
+.env*
+.env.local
+node_modules
+.taste-skill
+.vercel
+shots/

@@ -1,0 +1,7 @@
+[
+  { "id": "look1", "nome": "Sábado de calça larga", "foto": "look1", "pecas": ["calca-pantalona", "camiseta-essencial", "bolsa-sacola"] },
+  { "id": "look2", "nome": "Domingo de bermuda", "foto": "look2", "pecas": ["bermuda-sarja", "camisa-cubana"] },
+  { "id": "look3", "nome": "Saia, camiseta e sandália", "foto": "look3", "pecas": ["saia-botoes", "camiseta-verao", "sandalia-tiras"] },
+  { "id": "look4", "nome": "Vestido para o almoço", "foto": "look4", "pecas": ["vestido-floral", "bolsa-estruturada", "sandalia-tiras"] },
+  { "id": "look5", "nome": "Chino e camiseta", "foto": "look5", "pecas": ["calca-chino", "camiseta-essencial"] }
+]
