@@ -172,7 +172,7 @@ const sleep = (p, t) => p.waitForTimeout(t);
   const p = await ctx.newPage();
   await p.goto(base, { waitUntil: 'networkidle' }); await sleep(p, 1500);
   ok((await p.getAttribute('#lookbook', 'data-mode')) === 'carrossel', 'movimento reduzido: lookbook vira carrossel');
-  const r = await p.evaluate(() => { const t = document.querySelector('[data-look-track]'); const cs = getComputedStyle(t); return { ox: cs.overflowX, snap: cs.scrollSnapType, sw: t.scrollWidth, cw: t.clientWidth, h1: getComputedStyle(document.querySelector('.hero__h')).visibility, op: getComputedStyle(document.querySelector('[data-hero]')).opacity }; });
+  const r = await p.evaluate(() => { const t = document.querySelector('[data-look-track]'); const cs = getComputedStyle(t); return { ox: cs.overflowX, snap: cs.scrollSnapType, sw: t.scrollWidth, cw: t.clientWidth, h1: getComputedStyle(document.querySelector('.pvd__h')).visibility, op: getComputedStyle(document.querySelector('.pvd__lede')).opacity }; });
   ok(r.ox === 'auto' && r.snap.includes('x') && r.sw > r.cw, `carrossel com scroll-snap (${r.snap}) e rolagem lateral (${r.sw} > ${r.cw})`);
   ok(r.h1 === 'visible' && r.op === '1', 'sem animação escondendo o conteúdo (título visível, opacidade 1)');
   await p.locator('#lookbook').scrollIntoViewIfNeeded(); await sleep(p, 500);

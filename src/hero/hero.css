@@ -1,0 +1,193 @@
+/* Hero "Provador" (agente A). Só classes .pvd*, tokens com fallback (o agente B garante os tokens em :root).
+   Primeiro desenho: cortina de veludo em CSS + H1 em HTML. A cena 3D (three) entra depois e assume. */
+.pvd {
+  --p-veludo: var(--veludo, #1E3B2F);
+  --p-veludo2: var(--veludo-2, #152A21);
+  --p-giz: var(--giz, #E3B23C);
+  --p-linho: var(--linho, #EDE6D8);
+  --p-carvao: var(--carvao, #1C1A17);
+  --p-latao: var(--latao, #B08D57);
+  --p-mute: var(--mute, #6B645A);
+  --p-hh: var(--hh, 64px);
+  --p-demo: 34px;
+  --p-serif: var(--serif, 'Bodoni Moda', Georgia, serif);
+  --p-sans: var(--font, 'Work Sans Variable', 'Work Sans', system-ui, sans-serif);
+  --p-stage: max(540px, calc(100svh - var(--p-hh)));
+  --p-scroll: 150svh;
+  --p-ease: cubic-bezier(.23, 1, .32, 1);
+  --fold: 78px;
+  position: relative;
+  background: var(--p-carvao);
+  color: var(--p-linho);
+  font-family: var(--p-sans);
+}
+@media (max-width: 899px) { .pvd { --p-demo: 52px; --fold: 52px; } }
+@media (max-width: 760px) { .pvd { --p-scroll: 110svh; --p-demo: 72px; --fold: 40px; } }
+
+.pvd__track { position: relative; height: calc(var(--p-stage) + var(--p-scroll)); }
+.pvd__stage { position: sticky; top: var(--p-hh); height: var(--p-stage); overflow: clip; isolation: isolate; background: #14110e; }
+
+/* ---------- sala: parede e piso (o brilho de latão acende com a cortina aberta) ---------- */
+.pvd__room {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(58% 52% at 50% 44%, rgba(176, 141, 87, .30), rgba(176, 141, 87, 0) 72%),
+    linear-gradient(180deg, #2a251e 0, #1f1b16 var(--seam, 64%), #100e0b var(--seam, 64%), #0b0a08 100%);
+}
+.pvd__room::after { content: ''; position: absolute; left: 0; right: 0; top: var(--seam, 64%); border-top: 2px dashed rgba(227, 178, 60, .32); }
+
+/* ---------- poster (só nos modos sem WebGL) ---------- */
+.pvd__poster { position: absolute; inset: 0; z-index: 0; display: none; background: center / cover no-repeat var(--p-carvao); }
+.pvd[data-mode='css'] .pvd__poster { display: block; }
+.pvd[data-mode='css'].has-poster .pvd__poster, .pvd[data-mode='static'] .pvd__poster { background-image: url(/hero/arara-m-720.webp); }
+@media (min-width: 761px) {
+  .pvd[data-mode='css'].has-poster .pvd__poster, .pvd[data-mode='static'] .pvd__poster { background-image: url(/hero/arara-1280.webp); }
+}
+
+/* ---------- canvas ---------- */
+.pvd__gl { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; transition: opacity .4s ease; touch-action: pan-y; }
+.pvd[data-gl='on'] .pvd__gl { opacity: 1; }
+
+/* ---------- cortina de veludo em CSS (primeiro desenho e modo leve) ---------- */
+.pvd__curtain { position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity .45s ease; }
+.pvd[data-gl='on'] .pvd__curtain { opacity: 0; }
+.pvd__half {
+  position: absolute; top: 0; bottom: 0; width: 50.3%; will-change: transform;
+  background:
+    linear-gradient(180deg, rgba(6, 14, 10, .78) 0, rgba(6, 14, 10, .1) 14%, rgba(6, 14, 10, 0) 26%, rgba(6, 14, 10, 0) 70%, rgba(6, 14, 10, .5) 100%),
+    linear-gradient(100deg, rgba(0, 0, 0, 0) 12%, rgba(160, 225, 185, .1) 44%, rgba(0, 0, 0, 0) 74%),
+    repeating-linear-gradient(90deg, rgba(5, 13, 9, .6) 0, rgba(5, 13, 9, 0) calc(var(--fold) * .24), rgba(205, 245, 220, .085) calc(var(--fold) * .44), rgba(5, 13, 9, .34) calc(var(--fold) * .74), rgba(5, 13, 9, .6) var(--fold)),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .22) 0 calc(var(--fold) * .13), rgba(255, 255, 255, .028) calc(var(--fold) * .13) calc(var(--fold) * .37), rgba(0, 0, 0, .1) calc(var(--fold) * .37) calc(var(--fold) * 1.7)),
+    var(--p-veludo);
+}
+.pvd__half--l { left: 0; transform-origin: 0 50%; }
+.pvd__half--r { right: 0; transform-origin: 100% 50%; background-position: 0 0, 0 0, 40px 0, 0 0, 0 0; }
+.pvd__half--l::after, .pvd__half--r::after { content: ''; position: absolute; top: 0; bottom: 0; width: 10px; background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .55)); }
+.pvd__half--l::after { right: 0; }
+.pvd__half--r::after { left: 0; transform: scaleX(-1); }
+.pvd__rod { position: absolute; left: -2%; right: -2%; top: 3.4%; height: 9px; background: linear-gradient(180deg, #ead3a2, var(--p-latao) 38%, #6e5632); box-shadow: 0 8px 14px rgba(0, 0, 0, .5); }
+
+/* ---------- texto de abertura (sobre a cortina) ---------- */
+.pvd__intro {
+  position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px var(--pad, 24px) var(--p-demo); text-align: center; will-change: transform, opacity; pointer-events: none;
+}
+.pvd__logo { width: clamp(176px, 22vw, 280px); height: auto; overflow: visible; margin-bottom: clamp(10px, 2.6vh, 28px); }
+.pvd__logo-t { font-family: var(--p-serif); font-size: 52px; fill: rgba(227, 178, 60, .2); stroke: var(--p-giz); stroke-width: 1.5; stroke-dasharray: 4.2 2.6; stroke-linecap: round; paint-order: stroke; }
+.pvd__logo-s { fill: none; stroke: var(--p-giz); stroke-width: 2; stroke-dasharray: 7 5; stroke-linecap: round; }
+.pvd__logo-n { fill: none; stroke: var(--p-giz); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pvd__h {
+  margin: 0; font-family: var(--p-serif); font-weight: 400; font-size: clamp(64px, 19vw, 104px); line-height: .96; letter-spacing: -.015em;
+  color: var(--p-linho); text-shadow: 0 2px 34px rgba(4, 12, 8, .55);
+}
+@media (min-width: 761px) { .pvd__h { font-size: clamp(104px, 12.4vw, 188px); } }
+.pvd__lede { margin: clamp(14px, 2.6vh, 26px) 0 0; max-width: 30ch; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.45; color: rgba(237, 230, 216, .9); text-shadow: 0 1px 14px rgba(4, 12, 8, .6); }
+.pvd__hint { display: inline-flex; align-items: center; gap: 10px; margin: clamp(20px, 4.4vh, 44px) 0 0; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--p-giz); }
+.pvd__hint svg { flex: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pvd__h { animation: pvd-rise .9s var(--p-ease) both; }
+  .pvd__lede { animation: pvd-rise .9s .1s var(--p-ease) both; }
+  .pvd__logo { animation: pvd-fade .8s .15s ease-out both; }
+  .pvd__hint { animation: pvd-fade .7s .55s ease-out both; }
+}
+@keyframes pvd-rise { from { transform: translateY(18px); } }
+@keyframes pvd-fade { from { opacity: 0; } }
+
+/* ---------- etiquetas de papel (HTML sobre o canvas) ---------- */
+.pvd__tags { position: absolute; inset: 0; z-index: 5; pointer-events: none; visibility: hidden; }
+.pvd[data-mode='css'].is-end .pvd__tags, .pvd[data-mode='static'] .pvd__tags { visibility: visible; }
+.pvd__tag {
+  --tw: 138px;
+  position: absolute; left: 0; top: 0; width: var(--tw); padding-top: var(--len, 30px); transform-origin: 50% 0; will-change: transform, opacity;
+  color: var(--p-carvao); text-decoration: none; font: 600 13px/1.22 var(--p-sans); opacity: 0; visibility: hidden; pointer-events: none;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .5)) drop-shadow(0 7px 8px rgba(0, 0, 0, .38));
+}
+.pvd__tag::before { content: ''; position: absolute; left: 50%; top: calc(var(--len, 30px) + 12px); width: 3px; margin-left: -1.5px; height: var(--thl, calc(var(--len, 30px) + 12px)); transform-origin: 50% 0; transform: rotate(calc(180deg + var(--ang, 0deg))); background: repeating-linear-gradient(180deg, var(--p-giz) 0 5px, transparent 5px 8px); }
+.pvd__tag-b {
+  pointer-events: auto; position: relative; display: block; min-height: 50px; padding: 20px 14px 11px; text-align: center; background: var(--p-linho);
+  clip-path: polygon(13% 0, 87% 0, 100% 24px, 100% 100%, 0 100%, 0 24px);
+  -webkit-mask: radial-gradient(circle 4.5px at 50% 12px, transparent 96%, #000 100%); mask: radial-gradient(circle 4.5px at 50% 12px, transparent 96%, #000 100%);
+}
+.pvd__tag-b::after { content: ''; position: absolute; inset: 4px; border: 1px dashed rgba(28, 26, 23, .38); pointer-events: none; }
+.pvd__tag-n { display: block; margin-bottom: 2px; font-size: 10px; font-weight: 600; letter-spacing: .12em; color: var(--p-mute); }
+.pvd__tag:focus-visible { outline: 2px solid var(--p-giz); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .pvd__tag-b { transition: background-color .2s ease; }
+  .pvd__tag:hover .pvd__tag-b { background: #f6f0e3; }
+}
+
+/* ---------- botões finais ---------- */
+.pvd__cta {
+  position: absolute; z-index: 6; left: 0; right: 0; bottom: calc(var(--p-demo) + 18px); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 var(--pad, 20px);
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+}
+.pvd__btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; font: 600 15px/1 var(--p-sans); letter-spacing: .01em; text-decoration: none; cursor: pointer;
+  border: 1.5px solid var(--p-linho); border-radius: 0; color: var(--p-linho); background: transparent;
+  transition: background-color .22s ease, color .22s ease, transform .16s var(--p-ease);
+}
+.pvd__btn--p { background: var(--p-giz); border-color: var(--p-giz); color: var(--p-carvao); }
+.pvd__btn::after { content: ''; position: absolute; inset: 4px; border: 1px dashed currentColor; opacity: 0; transition: opacity .22s ease; pointer-events: none; }
+.pvd__btn:active { transform: scale(.97); }
+.pvd__btn:focus-visible { outline: 2px solid var(--p-giz); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .pvd__btn:hover::after { opacity: .7; }
+  .pvd__btn--s:hover { background: var(--p-linho); color: var(--p-carvao); }
+}
+.pvd__cta, .pvd[data-mode='css'] .pvd__tag { transition: opacity .5s var(--p-ease), transform .5s var(--p-ease), visibility 0s linear .5s; }
+.pvd.is-end .pvd__cta { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.pvd__cta .pvd__btn { transition-delay: 0s; }
+@media (max-width: 760px) { .pvd__cta { bottom: calc(var(--p-demo) + 52px); flex-wrap: nowrap; gap: 8px; } .pvd__btn { flex: 1 1 0; padding: 0 8px; font-size: 14px; max-width: 200px; } }
+
+/* ---------- modo leve (sem WebGL): etiquetas em varal ---------- */
+.pvd[data-mode='css'] .pvd__tags, .pvd[data-mode='static'] .pvd__tags {
+  inset: auto 0 calc(var(--p-demo) + 92px) 0; display: flex; justify-content: center; gap: 14px; padding: 0 var(--pad, 16px); align-items: flex-start;
+}
+.pvd[data-mode='css'] .pvd__tag, .pvd[data-mode='static'] .pvd__tag { position: relative; --len: 24px !important; --tw: 132px; transform: translateY(-12px); }
+.pvd[data-mode='css'] .pvd__tags::before, .pvd[data-mode='static'] .pvd__tags::before { content: ''; position: absolute; left: 4%; right: 4%; top: 0; border-top: 2px dashed rgba(227, 178, 60, .55); }
+.pvd[data-mode='css'] .pvd__tag { transition-delay: calc(var(--i) * 70ms), calc(var(--i) * 70ms), 0s; }
+.pvd[data-mode='css'].is-end .pvd__tag { opacity: 1; visibility: visible; transform: none; transition-delay: calc(var(--i) * 70ms), calc(var(--i) * 70ms), 0s; }
+@media (max-width: 760px) {
+  .pvd[data-mode='css'] .pvd__tags, .pvd[data-mode='static'] .pvd__tags { flex-wrap: nowrap; bottom: calc(var(--p-demo) + 124px); gap: 6px; padding: 0 12px; }
+  .pvd[data-mode='css'] .pvd__tag, .pvd[data-mode='static'] .pvd__tag { --tw: 82px; --len: 14px !important; flex: 0 0 82px; font-size: 11px; }
+  .pvd[data-mode='css'] .pvd__tag-b, .pvd[data-mode='static'] .pvd__tag-b { padding: 19px 5px 8px; min-height: 46px; }
+  .pvd[data-mode='css'] .pvd__tag-n, .pvd[data-mode='static'] .pvd__tag-n { font-size: 9px; }
+  .pvd[data-mode='css'] .pvd__tags::before { display: none; }
+}
+
+/* ---------- modo GL: etiquetas posicionadas pelo JS ---------- */
+.pvd[data-mode='gl'] .pvd__tag { --tw: 172px; }
+.pvd[data-mode='gl'] .pvd__tag-b { padding: 20px 12px 11px; }
+@media (max-width: 760px) {
+  .pvd[data-mode='gl'] .pvd__tags { inset: auto 0 calc(var(--p-demo) + 128px) 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 0 22px; justify-items: center; }
+  .pvd[data-mode='gl'] .pvd__tag { position: relative; width: 100%; max-width: 172px; --len: 0px !important; font-size: 12.5px; opacity: 0; visibility: hidden; transform: translateY(-10px);
+    transition: opacity .45s var(--p-ease), transform .45s var(--p-ease), visibility 0s linear .45s; }
+  .pvd[data-mode='gl'] .pvd__tag:nth-child(-n+2) { z-index: 2; }
+  .pvd[data-mode='gl'] .pvd__tag-b { padding: 19px 8px 8px; min-height: 48px; }
+  .pvd[data-mode='gl'] .pvd__tags.is-on { visibility: visible; }
+  .pvd[data-mode='gl'] .pvd__tags.is-on .pvd__tag { opacity: 1; visibility: visible; transform: none; transition-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms), 0s; }
+  .pvd__btn--s { display: none; }
+  .pvd__cta { padding: 0 20px; }
+  .pvd__btn--p { flex: 1 1 100%; max-width: none; min-height: 52px; }
+}
+
+/* ---------- movimento reduzido: tudo estático, sem fixar a seção ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pvd__track { height: auto; }
+  .pvd__stage { position: relative; top: auto; height: auto; display: flex; flex-direction: column; overflow: visible; background: var(--p-carvao); }
+  .pvd__room, .pvd__curtain, .pvd__gl, .pvd__hint { display: none; }
+  .pvd__intro { order: -1; position: relative; inset: auto; padding: clamp(40px, 8vh, 80px) var(--pad, 24px) 28px; background: radial-gradient(70% 90% at 50% 100%, rgba(176, 141, 87, .22), transparent 70%), var(--p-veludo2); }
+  .pvd__poster { display: block !important; position: relative; inset: auto; aspect-ratio: 1 / 2; max-height: 82svh; width: 100%; background-image: url(/hero/arara-m-720.webp); }
+  .pvd__tags { visibility: visible !important; position: relative !important; inset: auto !important; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; padding: 22px var(--pad, 16px) 8px !important; background: var(--p-carvao); pointer-events: auto; }
+  .pvd__tags::before { display: none !important; }
+  .pvd__tag { position: relative !important; opacity: 1 !important; visibility: visible !important; transform: none !important; --len: 14px; --tw: 140px; }
+  .pvd__cta { position: relative; inset: auto; opacity: 1; visibility: visible; transform: none; padding: 16px var(--pad, 20px) 40px; background: var(--p-carvao); }
+  .pvd__logo, .pvd__h, .pvd__lede { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 761px) {
+  .pvd__poster { aspect-ratio: 16 / 9; max-height: none; background-image: url(/hero/arara-1280.webp); }
+}
+
+/* captura dos posters (teste): só a cena */
+html.pvd-shot .pvd__intro, html.pvd-shot .pvd__tags, html.pvd-shot .pvd__cta, html.pvd-shot .pvd__curtain { display: none !important; }

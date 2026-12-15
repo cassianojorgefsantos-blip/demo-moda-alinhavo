@@ -1,4 +1,5 @@
 import './styles.css';
+import './hero';
 import {
   PECAS, LOOKS, CATEGORIAS, TAMANHOS_FILTRO, FAIXAS, FAMILIAS_LISTA, FAMILIA_HEX, HOURS,
   brl, brl0, disponivel, familia, img, peca, recifeAgora, type Peca,
