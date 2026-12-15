@@ -3,12 +3,12 @@
 import {
   AmbientLight, CanvasTexture, CatmullRomCurve3, Color, CylinderGeometry, DirectionalLight, DoubleSide, Group, Mesh, MeshBasicMaterial,
   MeshPhongMaterial, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, TorusGeometry, TubeGeometry,
-  Vector3, WebGLRenderer, type Material,
+  Vector3, WebGLRenderer, LinearMipmapLinearFilter, type Material,
 } from 'three';
 import { FASES, clamp, inOut, smooth } from './fases';
 import { brl0, peca } from '../data';
 
-export type HeroScene = { setProgress(p: number): void; resize(): void; setVisible(v: boolean): void; dispose(): void; render(): void; settle(): void; info(): { frames: number } };
+export type HeroScene = { setProgress(p: number): void; resize(): void; setVisible(v: boolean): void; dispose(): void; render(): void; settle(): void; freeze(r: number | null): void; info(): { frames: number } };
 type Opts = { stage: HTMLElement; tags: HTMLElement[]; mobile: boolean; onLost: () => void };
 
 const R = 1.1, RAIL_Y = 2.15, CARD_W = 0.78, CARD_H = 0.98, CURTAIN_Z = 1.7, FOV = 32;
@@ -62,10 +62,11 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
-function desenharCartao(img: HTMLImageElement | null, nome: string, preco: string, W: number) {
+function desenharCartao(img: HTMLImageElement | null, nome: string, preco: string, W: number, aniso: number) {
   const H = Math.round(W * (CARD_H / CARD_W));
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d')!;
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
   x.fillStyle = css('--linho', '#EDE6D8'); x.fillRect(0, 0, W, H);
   const pad = W * 0.055, base = H * 0.145;
   const px = pad, py = pad, pw = W - pad * 2, ph = H - pad - base;
@@ -80,11 +81,22 @@ function desenharCartao(img: HTMLImageElement | null, nome: string, preco: strin
   x.strokeStyle = 'rgba(28,26,23,.22)'; x.lineWidth = 1; x.strokeRect(px, py, pw, ph);
   x.setLineDash([W * 0.024, W * 0.017]); x.strokeStyle = css('--giz', '#E3B23C'); x.lineWidth = W * 0.0065; x.lineCap = 'round';
   x.strokeRect(W * 0.024, W * 0.024, W - W * 0.048, H - W * 0.048); x.setLineDash([]);
-  const fam = "600 " + Math.round(W * 0.05) + "px 'Work Sans Variable','Work Sans',system-ui,sans-serif";
-  x.fillStyle = css('--carvao', '#1C1A17'); x.font = fam; x.textBaseline = 'middle'; x.textAlign = 'left';
-  x.fillText(nome, pad, H - base * 0.5, pw * 0.64);
-  x.textAlign = 'right'; x.fillStyle = css('--mute', '#6B645A'); x.fillText(preco, W - pad, H - base * 0.5);
-  const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 4;
+  // legenda: nome (600) e preço (700) em carvão; o nome encolhe só o necessário para caber ao lado do preço
+  const sans = "'Work Sans Variable','Work Sans',system-ui,sans-serif";
+  x.fillStyle = css('--carvao', '#1C1A17'); x.textBaseline = 'middle';
+  const cy = H - base * 0.5;
+  x.font = `700 ${Math.round(W * 0.058)}px ${sans}`;
+  const wp = x.measureText(preco).width;
+  x.textAlign = 'right'; x.fillText(preco, W - pad, cy);
+  let fs = W * 0.062;
+  const disp = pw - wp - W * 0.04;
+  x.font = `600 ${Math.round(fs)}px ${sans}`;
+  const wn = x.measureText(nome).width;
+  if (wn > disp) fs = Math.max(W * 0.046, fs * (disp / wn));
+  x.font = `600 ${Math.round(fs)}px ${sans}`; x.textAlign = 'left';
+  x.fillText(nome, pad, cy, disp);
+  const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace;
+  t.anisotropy = aniso; t.minFilter = LinearMipmapLinearFilter; t.generateMipmaps = true;
   return t;
 }
 
@@ -93,7 +105,7 @@ const carregar = (src: string) => new Promise<HTMLImageElement | null>((ok) => {
 export async function criarCena(o: Opts): Promise<HeroScene> {
   const { stage, tags, mobile } = o;
   const test = +(new URLSearchParams(location.search).get('gldpr') || 0);
-  const dpr = test || Math.min(devicePixelRatio || 1, mobile ? 1 : 1.25);
+  const dpr = test || Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5);
 
   const canvas = document.createElement('canvas');
   canvas.className = 'pvd__gl';
@@ -160,14 +172,17 @@ export async function criarCena(o: Opts): Promise<HeroScene> {
 
   type Slot = { g: Group; theta: number; front: MeshBasicMaterial; back: MeshBasicMaterial };
   const slots: Slot[] = [];
-  const texW = mobile ? 384 : 512;
-  const fotos = await Promise.all(PECAS.map((id) => carregar(`/img/${peca(id).fotos[0]}-420.webp`)));
+  const texW = mobile ? 768 : 1024;
+  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const fotos = await Promise.all(PECAS.map((id) => carregar(`/img/${peca(id).fotos[0]}-${mobile ? 720 : 1000}.webp`)));
+  // as legendas dos cartões só são desenhadas com a fonte do site carregada (nada de fallback no canvas)
+  try { await Promise.all([document.fonts.load("600 40px 'Work Sans Variable'", 'Rs 0123'), document.fonts.load("700 40px 'Work Sans Variable'", 'R$ 0123456789'), document.fonts.ready]); } catch { /* segue com a fonte do sistema */ }
   const textures: CanvasTexture[] = [];
   PECAS.forEach((id, k) => {
     const pc = peca(id);
     const theta = (k - 1.5) * (Math.PI / 4);
     const g = new Group(); g.position.set(R * Math.sin(theta), 0, R * Math.cos(theta)); g.rotation.y = theta;
-    const tex = desenharCartao(fotos[k], pc.nome.replace(/ de (Linho|Verão)/, ' $1'), brl0(pc.preco), texW);
+    const tex = desenharCartao(fotos[k], pc.nome.replace(/ de (Linho|Verão)/, ' $1'), brl0(pc.preco), texW, aniso);
     textures.push(tex);
     const front = new MeshBasicMaterial({ map: tex });
     const back = new MeshBasicMaterial({ color: linho2.clone() });
@@ -196,6 +211,7 @@ export async function criarCena(o: Opts): Promise<HeroScene> {
   r = r0; rPrev = r0;
   const tagW = tags.map(() => 138), tagH = tags.map(() => 120), tagLen = tags.map(() => 10);
   const tagsBox = tags[0]?.parentElement as HTMLElement;
+  let rFix: number | null = null;
   let grid = false, qNow = 0; // grid: celular (≤ 760 px), etiquetas em grade 2×2 sob a arara
   const v3 = new Vector3();
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -254,7 +270,7 @@ export async function criarCena(o: Opts): Promise<HeroScene> {
     const qT = inOut(smooth(FASES.gira[0], FASES.gira[1], p)); qNow = qT;
     const kA = 1 - Math.exp(-dt * 12);
     aS += (aT - aS) * kA;
-    const rT = r0 - qT * TURNS * 2 * Math.PI;
+    const rT = rFix ?? r0 - qT * TURNS * 2 * Math.PI;
     r += (rT - r) * (1 - Math.exp(-dt * 9));
     vel = (r - rPrev) / Math.max(dt, 1e-3); rPrev = r;
     sw += (clamp(vel * 0.05, -0.2, 0.2) - sw) * (1 - Math.exp(-dt * 5));
@@ -296,7 +312,7 @@ export async function criarCena(o: Opts): Promise<HeroScene> {
     const lim = (i: number) => clamp(xs[i], tagW[i] / 2 + 8, w - tagW[i] / 2 - 8);
     const bh = (i: number) => tagH[i] - tagLen[i];
     for (const [i, j, k] of [[0, 1, -1], [2, 3, 1], [1, 2, 0]] as const) {
-      const ox = (tagW[i] + tagW[j]) / 2 + 12 - Math.abs(xs[j] - xs[i]), oy = Math.max(bh(i), bh(j)) + 12 - Math.abs(tops[j] - tops[i]);
+      const ox = (tagW[i] + tagW[j]) / 2 + 16 - Math.abs(xs[j] - xs[i]), oy = Math.max(bh(i), bh(j)) + 16 - Math.abs(tops[j] - tops[i]);
       if (ox > 0 && oy > 0) {
         if (k === -1) xs[i] -= ox; else if (k === 1) xs[j] += ox; else { xs[i] -= ox / 2; xs[j] += ox / 2; }
       }
@@ -335,6 +351,7 @@ export async function criarCena(o: Opts): Promise<HeroScene> {
     setProgress, resize,
     setVisible(v) { vis = v; if (v) kick(); },
     render: draw,
+    freeze(v) { rFix = v; if (v !== null) { r = v; rPrev = v; } },
     settle() { for (let i = 0; i < 400 && tick(0.05); i++); draw(); },
     info: () => ({ frames }),
     dispose() {

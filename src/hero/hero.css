@@ -159,6 +159,7 @@
 /* ---------- modo GL: etiquetas posicionadas pelo JS ---------- */
 .pvd[data-mode='gl'] .pvd__tag { --tw: 172px; }
 .pvd[data-mode='gl'] .pvd__tag-b { padding: 20px 12px 11px; }
+@media (min-width: 761px) { .pvd[data-mode='gl'] .pvd__tag:nth-child(odd) { z-index: 2; } } /* os fios das tags longas passam por trás das curtas */
 @media (max-width: 760px) {
   .pvd[data-mode='gl'] .pvd__tags { inset: auto 0 calc(var(--p-demo) + 128px) 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 0 22px; justify-items: center; }
   .pvd[data-mode='gl'] .pvd__tag { position: relative; width: 100%; max-width: 172px; --len: 0px !important; font-size: 12.5px; opacity: 0; visibility: hidden; transform: translateY(-10px);
@@ -191,3 +192,9 @@
 
 /* captura dos posters (teste): só a cena */
 html.pvd-shot .pvd__intro, html.pvd-shot .pvd__tags, html.pvd-shot .pvd__cta, html.pvd-shot .pvd__curtain { display: none !important; }
+
+/* ---------- modo seq: quadros da cena presos à rolagem ---------- */
+.pvd__seq { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.pvd__seq.on { opacity: 1; }
+.pvd[data-seq='on'] .pvd__poster { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .pvd__seq { display: none; } }
